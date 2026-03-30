@@ -1,0 +1,301 @@
+/* ===== IMPORT FONT ===== */
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap");
+
+/* ===== RESET & BASE ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #0d0d0d;
+  --surface: #161616;
+  --border: #2a2a2a;
+  --text: #e8e4dc;
+  --muted: #6b6560;
+  --accent: #c8f04a;
+  --accent-dim: #8aab2a;
+  --danger: #ff6b6b;
+  --radius: 14px;
+  --mono: "DM Mono", monospace;
+  --serif: "DM Serif Display", serif;
+}
+
+/* ===== BACKGROUND GRID ===== */
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.logo-badge {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  color: #0d0d0d;
+  border-radius: 10px;
+  font-family: var(--serif);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.title .dot {
+  color: var(--accent);
+}
+
+.subtitle {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  font-weight: 300;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== INPUT GROUP ===== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.input-field {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.input-field::placeholder {
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 240, 74, 0.1);
+}
+
+/* ===== CHAR MIRROR (live reversal preview) ===== */
+.char-mirror {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  min-height: 18px;
+  font-style: italic;
+  transition: color 0.2s;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.char-mirror.active {
+  color: var(--accent-dim);
+}
+
+/* ===== BUTTON ===== */
+.btn-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--accent);
+  color: #0d0d0d;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s,
+    box-shadow 0.2s;
+}
+
+.btn-check:hover {
+  background: #d6ff55;
+  box-shadow: 0 4px 20px rgba(200, 240, 74, 0.25);
+}
+
+.btn-check:active {
+  transform: scale(0.98);
+}
+
+.btn-arrow {
+  font-size: 1.1rem;
+  transition: transform 0.2s;
+}
+
+.btn-check:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ===== RESULT BOX ===== */
+.result-box {
+  border-radius: 8px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease,
+    margin 0.3s;
+}
+
+.result-box.visible {
+  max-height: 200px;
+  opacity: 1;
+}
+
+.result-inner {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+
+/* State: palindrom */
+.result-inner.is-palindrome {
+  border-color: var(--accent);
+  background: rgba(200, 240, 74, 0.05);
+}
+
+/* State: bukan palindrom */
+.result-inner.not-palindrome {
+  border-color: var(--danger);
+  background: rgba(255, 107, 107, 0.05);
+}
+
+.result-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.result-text {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--text);
+  font-style: italic;
+}
+
+.result-detail {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  font-weight: 300;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+}
+
+.footer p {
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ===== ENTER KEY HINT ===== */
+.input-field:focus + .char-mirror::after {
+  content: " — tekan Enter ↵";
+  font-style: normal;
+  opacity: 0.6;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .card {
+    padding: 20px;
+  }
+}

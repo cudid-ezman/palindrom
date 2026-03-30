@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Palindrom Checker</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+
+    <main class="container">
+
+        <header class="header">
+            <div class="logo-badge">P</div>
+            <h1 class="title">Palindrom<span class="dot">.</span></h1>
+            <p class="subtitle">Masukkan kata atau kalimat — kami akan membaliknya.</p>
+        </header>
+
+        <section class="card">
+
+            <div class="input-group">
+                <label for="inputText" class="input-label">Teks / Kata</label>
+                <input type="text" id="inputText" class="input-field" placeholder="cth: katak, malam, radar..."
+                    autocomplete="off" spellcheck="false" />
+                <div class="char-mirror" id="charMirror"></div>
+            </div>
+
+            <button class="btn-check" id="btnCheck">
+                <span class="btn-text">Cek Palindrom</span>
+                <span class="btn-arrow">→</span>
+            </button>
+
+            <div class="result-box" id="resultBox" aria-live="polite">
+                <div class="result-inner" id="resultInner">
+                    <span class="result-icon" id="resultIcon"></span>
+                    <p class="result-text" id="resultText"></p>
+                    <p class="result-detail" id="resultDetail"></p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>dibaca sama dari depan &amp; belakang</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
